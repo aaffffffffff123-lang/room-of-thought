@@ -4701,21 +4701,34 @@ button, [role=button] { -webkit-tap-highlight-color: transparent; font: inherit;
   }
 }
 
+
+.room-language {
+  display: inline-flex; align-items: center; gap: 7px; width: max-content; max-width: 64vw;
+  padding: 2px 7px; border: 1px solid currentColor; border-radius: 3px; pointer-events: auto;
+  font: 500 12px/1.25 system-ui,sans-serif; color: #efe6d6; background: rgba(44,36,29,.87);
+}
+.room-language select { min-width: 0; min-height: 34px; max-width: 43vw; border: 0; font: inherit; color: inherit; background: #302922; cursor: pointer; }
+.room-language select:focus-visible { outline: 2px solid currentColor; }
+#entrance > .room-language { position: absolute; left: var(--safe-left); bottom: var(--safe-bottom); z-index: 5; }
+.overlay > .room-language { position: absolute; top: var(--safe-top); left: var(--safe-left); z-index: 46; }
+html:lang(en) .entrance-label small { display: none; }
+html:not([lang="ko"]) .page-theme { max-width: 44%; white-space: normal; letter-spacing: .025em; }
+html:not([lang="ko"]) .page-date { max-width: 40%; font-size: clamp(11px,1.35vw,15px); letter-spacing: .025em; }
 </style>
   </head>
   <body>
-    <main id="app" class="is-intro" aria-label="사유의 방 3D 전시">
+    <main id="app" class="is-intro" aria-label="사유의 방 3D 전시" data-room-label="exhibit">
       <section id="entrance" role="dialog" aria-modal="true" aria-labelledby="entranceTitle">
         <div class="entrance-wall entrance-wall-top" aria-hidden="true"></div>
         <div class="entrance-wall entrance-wall-left" aria-hidden="true"></div>
         <div class="entrance-wall entrance-wall-right" aria-hidden="true"></div>
         <div class="entrance-wall entrance-wall-floor" aria-hidden="true"></div>
         <h1 id="entranceTitle" class="entrance-label">
-          사유의 방
+          <span data-room-text="title">사유의 방</span>
           <small lang="en">ROOM OF THOUGHT</small>
         </h1>
         <div class="entrance-doorway">
-          <button id="entranceDoor" class="entrance-door" type="button" aria-label="문을 열고 사유의 방으로 들어가기">
+          <button id="entranceDoor" class="entrance-door" type="button" aria-label="문을 열고 사유의 방으로 들어가기" data-room-label="door">
             <span class="entrance-door-face" aria-hidden="true">
               <span class="entrance-handle"></span>
             </span>
@@ -4723,81 +4736,245 @@ button, [role=button] { -webkit-tap-highlight-color: transparent; font: inherit;
         </div>
       </section>
 
-      <p id="sceneHelp" class="sr-only">보이는 볼펜을 직접 잡아 맨홀 속을 휘저으면 모기가 날아오릅니다. 먼저 INPUT 사료통을 집어 맨홀 위에서 좌우로 흔들어 먹이를 넣고 휘저으면 훨씬 많은 모기떼가 날아옵니다. 날아오른 모기는 눌러서 잡습니다. 가운데의 사용 중인 다이어리와 책꽂이의 출판물·지난 다이어리를 열어볼 수 있습니다. 키보드에서는 I 키로 먹이를 넣고, 스페이스바로 맨홀을 휘젓고, M 키로 가장 가까운 모기를 잡고, D 키로 사용 중인 다이어리를 열며, 숫자 1부터 3으로 출판물을 엽니다.</p>
-      <canvas id="scene" tabindex="0" aria-describedby="sceneHelp" aria-label="가운데 열린 맨홀, 커다란 볼펜, INPUT 사료통, 다이어리와 책꽂이가 놓인 전시장" aria-hidden="true" inert></canvas>
+      <p id="sceneHelp" class="sr-only" data-room-text="help">보이는 볼펜을 직접 잡아 맨홀 속을 휘저으면 모기가 날아오릅니다. 먼저 INPUT 사료통을 집어 맨홀 위에서 좌우로 흔들어 먹이를 넣고 휘저으면 훨씬 많은 모기떼가 날아옵니다. 날아오른 모기는 눌러서 잡습니다. 가운데의 사용 중인 다이어리와 책꽂이의 출판물·지난 다이어리를 열어볼 수 있습니다. 키보드에서는 I 키로 먹이를 넣고, 스페이스바로 맨홀을 휘젓고, M 키로 가장 가까운 모기를 잡고, D 키로 사용 중인 다이어리를 열며, 숫자 1부터 3으로 출판물을 엽니다.</p>
+      <canvas id="scene" tabindex="0" aria-describedby="sceneHelp" aria-label="가운데 열린 맨홀, 커다란 볼펜, INPUT 사료통, 다이어리와 책꽂이가 놓인 전시장" data-room-label="scene" aria-hidden="true" inert></canvas>
 
-      <a id="arcadeFace" href="https://aaffffffffff123-lang.github.io/arcade/" target="_top" aria-label="혐규오락실 — 다른 게임 하러 가기" title="혐규오락실" aria-hidden="true" inert><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24.00 2.84 C27.19 2.93 30.48 3.49 33.44 4.70 C36.39 5.91 39.79 7.65 41.72 10.08 C43.64 12.51 44.41 16.18 44.97 19.28 C45.53 22.39 45.73 25.72 45.08 28.74 C44.42 31.76 43.07 35.11 41.06 37.40 C39.05 39.69 35.87 41.15 33.03 42.47 C30.19 43.79 27.09 45.14 24.00 45.31 C20.91 45.47 17.40 44.72 14.49 43.46 C11.58 42.19 8.30 40.21 6.54 37.72 C4.78 35.22 4.45 31.57 3.93 28.51 C3.41 25.45 2.76 22.23 3.42 19.37 C4.08 16.52 6.10 13.90 7.91 11.36 C9.72 8.82 11.61 5.56 14.29 4.14 C16.97 2.72 20.81 2.75 24.00 2.84 Z" fill="#221D1F"/><g stroke="#EFF1EC" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M13.2 8.4V17.9"/><path d="M20.4 6.2V16.6"/><path d="M27.6 6.2V16.6"/><path d="M34.6 8.8V18.3"/></g><g fill="#EFF1EC"><ellipse cx="18.1" cy="25.2" rx="2" ry="2.3"/><ellipse cx="29.9" cy="25.2" rx="2" ry="2.3"/></g><path d="M19.9 32.3a4.6 4.6 0 0 0 8.2 0" fill="none" stroke="#EFF1EC" stroke-width="2.3" stroke-linecap="round"/></svg></a>
+      <a id="arcadeFace" href="https://aaffffffffff123-lang.github.io/arcade/" target="_top" aria-label="혐규오락실 — 다른 게임 하러 가기" data-room-label="otherGames" title="혐규오락실" aria-hidden="true" inert><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24.00 2.84 C27.19 2.93 30.48 3.49 33.44 4.70 C36.39 5.91 39.79 7.65 41.72 10.08 C43.64 12.51 44.41 16.18 44.97 19.28 C45.53 22.39 45.73 25.72 45.08 28.74 C44.42 31.76 43.07 35.11 41.06 37.40 C39.05 39.69 35.87 41.15 33.03 42.47 C30.19 43.79 27.09 45.14 24.00 45.31 C20.91 45.47 17.40 44.72 14.49 43.46 C11.58 42.19 8.30 40.21 6.54 37.72 C4.78 35.22 4.45 31.57 3.93 28.51 C3.41 25.45 2.76 22.23 3.42 19.37 C4.08 16.52 6.10 13.90 7.91 11.36 C9.72 8.82 11.61 5.56 14.29 4.14 C16.97 2.72 20.81 2.75 24.00 2.84 Z" fill="#221D1F"/><g stroke="#EFF1EC" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M13.2 8.4V17.9"/><path d="M20.4 6.2V16.6"/><path d="M27.6 6.2V16.6"/><path d="M34.6 8.8V18.3"/></g><g fill="#EFF1EC"><ellipse cx="18.1" cy="25.2" rx="2" ry="2.3"/><ellipse cx="29.9" cy="25.2" rx="2" ry="2.3"/></g><path d="M19.9 32.3a4.6 4.6 0 0 0 8.2 0" fill="none" stroke="#EFF1EC" stroke-width="2.3" stroke-linecap="round"/></svg></a>
 
-      <p id="hint" class="hint" role="status" aria-hidden="true">볼펜으로 맨홀을 휘저으세요</p>
+      <p id="hint" class="hint" role="status" aria-hidden="true" data-room-text="stir">볼펜으로 맨홀을 휘저으세요</p>
 
-      <nav class="scene-actions" aria-label="작품 도구" aria-hidden="true" inert>
-        <button id="diaryButton" class="sr-only" type="button">다이어리 열기</button>
-        <button class="sr-only publication-button" type="button" data-publication="0">청회색 출판물 열기</button>
-        <button class="sr-only publication-button" type="button" data-publication="1">적갈색 출판물 열기</button>
-        <button class="sr-only publication-button" type="button" data-publication="2">녹색 출판물 열기</button>
-        <button class="sr-only shelf-diary-button" type="button" data-shelf-diary="0">지난 다이어리 1권 열기</button>
-        <button class="sr-only shelf-diary-button" type="button" data-shelf-diary="1">지난 다이어리 2권 열기</button>
-        <button class="sr-only shelf-diary-button" type="button" data-shelf-diary="2">지난 다이어리 3권 열기</button>
-        <button class="sr-only shelf-diary-button" type="button" data-shelf-diary="3">지난 다이어리 4권 열기</button>
-        <button class="sr-only shelf-diary-button" type="button" data-shelf-diary="4">지난 다이어리 5권 열기</button>
-        <button id="soundButton" class="quiet-button sound-button" type="button" aria-pressed="false">소리 끄기</button>
+      <nav class="scene-actions" aria-label="작품 도구" data-room-label="tools" aria-hidden="true" inert>
+        <button id="diaryButton" class="sr-only" type="button" data-room-text="openDiary">다이어리 열기</button>
+        <button class="sr-only publication-button" type="button" data-publication="0" data-room-text="blueBook">청회색 출판물 열기</button>
+        <button class="sr-only publication-button" type="button" data-publication="1" data-room-text="redBook">적갈색 출판물 열기</button>
+        <button class="sr-only publication-button" type="button" data-publication="2" data-room-text="greenBook">녹색 출판물 열기</button>
+        <button class="sr-only shelf-diary-button" type="button" data-shelf-diary="0" data-room-text="openArchive" data-room-number="1">지난 다이어리 1권 열기</button>
+        <button class="sr-only shelf-diary-button" type="button" data-shelf-diary="1" data-room-text="openArchive" data-room-number="2">지난 다이어리 2권 열기</button>
+        <button class="sr-only shelf-diary-button" type="button" data-shelf-diary="2" data-room-text="openArchive" data-room-number="3">지난 다이어리 3권 열기</button>
+        <button class="sr-only shelf-diary-button" type="button" data-shelf-diary="3" data-room-text="openArchive" data-room-number="4">지난 다이어리 4권 열기</button>
+        <button class="sr-only shelf-diary-button" type="button" data-shelf-diary="4" data-room-text="openArchive" data-room-number="5">지난 다이어리 5권 열기</button>
+        <button id="soundButton" class="quiet-button sound-button" type="button" aria-pressed="false" data-room-text="mute">소리 끄기</button>
       </nav>
 
-      <section id="mountOverlay" class="overlay" role="dialog" aria-modal="true" aria-label="다이어리에 붙이기" aria-hidden="true">
-        <button id="cancelMount" class="close-book" type="button" aria-label="붙이기를 그만두고 방으로 돌아가기">방으로</button>
+      <section id="mountOverlay" class="overlay" role="dialog" aria-modal="true" aria-label="다이어리에 붙이기" data-room-label="mount" aria-hidden="true">
+        <button id="cancelMount" class="close-book" type="button" aria-label="붙이기를 그만두고 방으로 돌아가기" data-room-label="cancelMount" data-room-text="room">방으로</button>
         <div class="book-shell mounting-book">
-          <div id="mountPage" class="paper mount-page" tabindex="0" aria-describedby="mountHint" aria-label="모기를 붙일 다이어리 페이지">
+          <div id="mountPage" class="paper mount-page" tabindex="0" aria-describedby="mountHint" aria-label="모기를 붙일 다이어리 페이지" data-room-label="mountPage">
             <p id="mountPageTheme" class="page-theme"></p>
             <time id="mountDate" class="page-date"></time>
             <div id="mountExisting" class="mount-existing" aria-hidden="true"></div>
             <div id="pendingSpecimen" class="pending-specimen" aria-hidden="true"></div>
-            <div id="tapeRoll" class="tape-roll" aria-label="스카치테이프" role="button" tabindex="0">
+            <div id="tapeRoll" class="tape-roll" aria-label="스카치테이프" data-room-label="tape" role="button" tabindex="0">
               <span></span>
             </div>
             <div id="dragTape" class="drag-tape" aria-hidden="true"></div>
-            <p id="mountHint" class="mount-hint" role="status" aria-live="polite" aria-atomic="true">놓을 곳을 누르세요</p>
+            <p id="mountHint" class="mount-hint" role="status" aria-live="polite" aria-atomic="true" data-room-text="place">놓을 곳을 누르세요</p>
           </div>
         </div>
         <div class="page-controls mount-page-controls">
-          <button id="mountPrevPage" type="button" aria-label="붙일 다이어리 이전 페이지">이전</button>
+          <button id="mountPrevPage" type="button" aria-label="붙일 다이어리 이전 페이지" data-room-label="mountPrev" data-room-text="prev">이전</button>
           <span id="mountPageIndicator" aria-live="polite" aria-atomic="true"></span>
-          <button id="mountNextPage" type="button" aria-label="붙일 다이어리 다음 페이지">다음</button>
+          <button id="mountNextPage" type="button" aria-label="붙일 다이어리 다음 페이지" data-room-label="mountNext" data-room-text="next">다음</button>
         </div>
       </section>
 
-      <section id="diaryOverlay" class="overlay diary-overlay" role="dialog" aria-modal="true" aria-label="다이어리" aria-hidden="true" tabindex="-1">
-        <button id="closeDiary" class="close-book" type="button" aria-label="다이어리 덮기">방으로</button>
+      <section id="diaryOverlay" class="overlay diary-overlay" role="dialog" aria-modal="true" aria-label="다이어리" data-room-label="diary" aria-hidden="true" tabindex="-1">
+        <button id="closeDiary" class="close-book" type="button" aria-label="다이어리 덮기" data-room-label="closeDiary" data-room-text="room">방으로</button>
         <div class="book-shell diary-book">
           <div class="book-seam" aria-hidden="true"></div>
-          <article id="leftPage" class="paper diary-page" aria-label="왼쪽 페이지"></article>
-          <article id="rightPage" class="paper diary-page" aria-label="오른쪽 페이지"></article>
+          <article id="leftPage" class="paper diary-page" aria-label="왼쪽 페이지" data-room-label="left"></article>
+          <article id="rightPage" class="paper diary-page" aria-label="오른쪽 페이지" data-room-label="right"></article>
         </div>
         <div class="page-controls">
-          <button id="prevPage" type="button" aria-label="이전 페이지">이전</button>
+          <button id="prevPage" type="button" aria-label="이전 페이지" data-room-label="prevPage" data-room-text="prev">이전</button>
           <span id="pageIndicator" aria-live="polite" aria-atomic="true"></span>
-          <button id="nextPage" type="button" aria-label="다음 페이지">다음</button>
+          <button id="nextPage" type="button" aria-label="다음 페이지" data-room-label="nextPage" data-room-text="next">다음</button>
         </div>
       </section>
 
-      <section id="publicationOverlay" class="overlay publication-overlay" role="dialog" aria-modal="true" aria-label="출판물" aria-hidden="true" tabindex="-1">
-        <button id="closePublication" class="close-book" type="button" aria-label="출판물을 덮고 방으로 돌아가기">방으로</button>
+      <section id="publicationOverlay" class="overlay publication-overlay" role="dialog" aria-modal="true" aria-label="출판물" data-room-label="publication" aria-hidden="true" tabindex="-1">
+        <button id="closePublication" class="close-book" type="button" aria-label="출판물을 덮고 방으로 돌아가기" data-room-label="closePub" data-room-text="room">방으로</button>
         <div class="book-shell publication-book">
           <div class="book-seam" aria-hidden="true"></div>
-          <article id="publicationPage" class="paper publication-page" aria-label="출판물 왼쪽 페이지"></article>
-          <article id="publicationRightPage" class="paper publication-page" aria-label="출판물 오른쪽 페이지"></article>
+          <article id="publicationPage" class="paper publication-page" aria-label="출판물 왼쪽 페이지" data-room-label="pubLeft"></article>
+          <article id="publicationRightPage" class="paper publication-page" aria-label="출판물 오른쪽 페이지" data-room-label="pubRight"></article>
         </div>
         <div class="page-controls publication-page-controls">
-          <button id="publicationPrev" type="button" aria-label="출판물 이전 페이지">이전</button>
+          <button id="publicationPrev" type="button" aria-label="출판물 이전 페이지" data-room-label="pubPrev" data-room-text="prev">이전</button>
           <span id="publicationIndicator" aria-live="polite" aria-atomic="true"></span>
-          <button id="publicationNext" type="button" aria-label="출판물 다음 페이지">다음</button>
+          <button id="publicationNext" type="button" aria-label="출판물 다음 페이지" data-room-label="pubNext" data-room-text="next">다음</button>
         </div>
       </section>
 
-      <div id="noscriptFallback" class="noscript-fallback" hidden>
+      <div id="noscriptFallback" class="noscript-fallback" hidden data-room-text="fallback">
         이 작품을 보려면 WebGL과 JavaScript가 필요합니다.
       </div>
       <noscript><div class="noscript-static">이 작품을 보려면 JavaScript가 필요합니다.</div></noscript>
     </main>
+    <script>
+const RoomLocale = (() => {
+  const languages = ['ko', 'en', 'ja', 'zh-Hans', 'zh-Hant'];
+  const names = ['한국어', 'English', '日本語', '简体中文', '繁體中文'];
+  const messages = {
+    title: ["사유의 방", "ROOM OF THOUGHT", "思索の部屋", "沉思之室", "沉思之室"],
+    language: ["언어", "Language", "言語", "语言", "語言"],
+    auto: ["자동", "Auto", "自動", "自动", "自動"],
+    description: ["커다란 볼펜으로 열린 맨홀을 휘저어 모기를 불러내고, 잡은 모기를 다이어리에 테이프로 붙여 두는 참여형 3D 작품.", "An interactive 3D artwork. Stir an open manhole with a giant pen, catch the mosquitoes that rise, and tape them into a diary.", "大きなボールペンでマンホールをかき混ぜ、飛び出した蚊を捕まえて日記にテープで貼る、参加型の3D作品。", "在这件互动3D作品中，用巨型圆珠笔搅动敞开的井口，抓住飞出的蚊子，用胶带把它们贴进日记。", "在這件互動3D作品中，用巨大的原子筆攪動敞開的人孔，抓住飛出的蚊子，用膠帶把牠們貼進日記。"],
+    exhibit: ["사유의 방 3D 전시", "Room of Thought, a 3D exhibition", "思索の部屋・3D展示", "沉思之室，3D展览", "沉思之室，3D展覽"],
+    door: ["문을 열고 사유의 방으로 들어가기", "Open the door to the Room of Thought", "扉を開けて思索の部屋に入る", "开门进入沉思之室", "開門進入沉思之室"],
+    help: ["보이는 볼펜을 직접 잡아 맨홀 속을 휘저으면 모기가 날아오릅니다. 먼저 INPUT 사료통을 집어 맨홀 위에서 좌우로 흔들어 먹이를 넣고 휘저으면 훨씬 많은 모기떼가 날아옵니다. 날아오른 모기는 눌러서 잡습니다. 가운데의 사용 중인 다이어리와 책꽂이의 출판물·지난 다이어리를 열어볼 수 있습니다. 키보드에서는 I 키로 먹이를 넣고, 스페이스바로 맨홀을 휘젓고, M 키로 가장 가까운 모기를 잡고, D 키로 사용 중인 다이어리를 열며, 숫자 1부터 3으로 출판물을 엽니다.", "Pick up the pen and stir inside the manhole to bring out mosquitoes. For a larger swarm, first shake the INPUT food jar from side to side over the opening. Tap a flying mosquito to catch it. Open the current diary in the middle of the room, or browse publications and earlier diaries on the shelf. On a keyboard, press I to add food, Space to stir, M to catch the nearest mosquito, D to open the current diary, or 1–3 to open a publication.", "ペンでマンホールの中をかき混ぜると蚊が飛び立ちます。先に「INPUT」の餌入れを穴の上で左右に振って餌をまくと、もっと多くの蚊が出てきます。飛んでいる蚊をタップして捕まえてください。部屋の中央には今の日記、棚には刊行物と過去の日記があります。キーボードでは I で餌をまき、スペースでかき混ぜ、M で一番近い蚊を捕まえます。D で今の日記、1～3で刊行物を開けます。", "拿起圆珠笔搅动井口，蚊子就会飞出来。想引出更多蚊子，先拿起标有 INPUT 的饲料罐，在井口上方左右摇动撒下饲料。点按飞起的蚊子即可捕捉。房间中央有正在使用的日记，书架上有出版物和旧日记。键盘操作：I 撒饲料，空格搅动，M 捕捉最近的蚊子，D 打开当前日记，1～3 打开出版物。", "拿起原子筆攪動人孔，蚊子就會飛出來。想引出更多蚊子，先拿起標有 INPUT 的飼料罐，在人孔上方左右搖晃撒下飼料。點選飛起的蚊子即可捕捉。房間中央有正在使用的日記，書架上有出版品和舊日記。鍵盤操作：I 撒飼料，空白鍵攪動，M 捕捉最近的蚊子，D 打開目前的日記，1～3 打開出版品。"],
+    scene: ["가운데 열린 맨홀, 커다란 볼펜, INPUT 사료통, 다이어리와 책꽂이가 놓인 전시장", "An exhibition room with an open manhole, a giant pen, an INPUT food jar, a diary and a bookshelf", "開いたマンホール、大きなペン、INPUTの餌入れ、日記と本棚がある展示室", "展厅中有敞开的井口、巨型圆珠笔、INPUT 饲料罐、日记和书架", "展間裡有敞開的人孔、巨大的原子筆、INPUT 飼料罐、日記和書架"],
+    arcade: ["혐규오락실", "Hyeomgyu Arcade", "ヒョムギュのゲーセン", "Hyeomgyu 游戏厅", "Hyeomgyu 電玩遊樂場"],
+    otherGames: ["혐규오락실 — 다른 게임 하러 가기", "Visit Hyeomgyu Arcade to play another game", "ヒョムギュのゲーセンで別のゲームを遊ぶ", "前往 Hyeomgyu 游戏厅玩其他游戏", "前往 Hyeomgyu 電玩遊樂場玩其他遊戲"],
+    tools: ["작품 도구", "Exhibit controls", "作品の操作", "展品操作", "展品操作"],
+    stir: ["볼펜으로 맨홀을 휘저으세요", "Stir inside the manhole with the pen.", "ペンでマンホールの中をかき混ぜてください。", "用圆珠笔搅动井口。", "用原子筆攪動人孔。"],
+    dragPen: ["볼펜을 끌어 맨홀 속을 휘저으세요", "Drag the pen through the water in the manhole.", "ペンをドラッグしてマンホールの中をかき混ぜてください。", "拖动圆珠笔搅动井里的水。", "拖曳原子筆攪動人孔裡的水。"],
+    catch: ["날아오른 모기를 눌러 잡으세요", "Tap a flying mosquito to catch it.", "飛んでいる蚊をタップして捕まえてください。", "点按飞起的蚊子来捕捉。", "點選飛起的蚊子來捕捉。"],
+    shakeAcross: ["맨홀 위에서 좌우로 흔드세요", "Shake from side to side over the manhole.", "マンホールの上で左右に振ってください。", "在井口上方左右摇晃。", "在人孔上方左右搖晃。"],
+    shake: ["맨홀 위에서 흔드세요", "Shake the jar over the manhole.", "マンホールの上で餌入れを振ってください。", "在井口上方摇动饲料罐。", "在人孔上方搖晃飼料罐。"],
+    revisit: ["다이어리를 누르면 붙여 둔 모기를 다시 볼 수 있습니다", "Open the diary to see the mosquitoes you taped inside.", "日記を開くと、貼っておいた蚊をまた見られます。", "打开日记，可以再看看贴进去的蚊子。", "打開日記，可以再看看貼進去的蚊子。"],
+    openDiary: ["다이어리 열기", "Open diary", "日記を開く", "打开日记", "打開日記"],
+    blueBook: ["청회색 출판물 열기", "Open the blue-grey publication", "青灰色の刊行物を開く", "打开蓝灰色出版物", "打開藍灰色出版品"],
+    redBook: ["적갈색 출판물 열기", "Open the russet publication", "赤褐色の刊行物を開く", "打开红褐色出版物", "打開紅褐色出版品"],
+    greenBook: ["녹색 출판물 열기", "Open the green publication", "緑色の刊行物を開く", "打开绿色出版物", "打開綠色出版品"],
+    openArchive: ["지난 다이어리 {n}권 열기", "Open earlier diary {n}", "過去の日記・第{n}巻を開く", "打开第{n}册旧日记", "打開第{n}冊舊日記"],
+    mute: ["소리 끄기", "Mute", "音を消す", "静音", "靜音"],
+    unmute: ["소리 켜기", "Unmute", "音を出す", "开启声音", "開啟聲音"],
+    mount: ["다이어리에 붙이기", "Tape a specimen into the diary", "日記に標本を貼る", "把标本贴进日记", "把標本貼進日記"],
+    cancelMount: ["붙이기를 그만두고 방으로 돌아가기", "Stop mounting and return to the room", "貼り付けをやめて部屋に戻る", "停止粘贴并返回房间", "停止黏貼並返回房間"],
+    room: ["방으로", "Back to room", "部屋に戻る", "返回房间", "回到房間"],
+    mountPage: ["모기를 붙일 다이어리 페이지", "Diary page for mounting a mosquito", "蚊を貼る日記のページ", "用来粘贴蚊子的日记页", "用來黏貼蚊子的日記頁"],
+    tape: ["스카치테이프", "Clear tape", "セロハンテープ", "透明胶带", "透明膠帶"],
+    place: ["놓을 곳을 누르세요", "Tap where you want to place it.", "置きたい場所をタップしてください。", "点按想要放置的位置。", "點選想要放置的位置。"],
+    full: ["이 페이지는 가득 찼습니다", "This page is full.", "このページはいっぱいです。", "这页已经贴满了。", "這頁已經貼滿了。"],
+    dragTape: ["테이프를 끌어와 붙이세요", "Drag the tape over to secure it.", "テープをドラッグして貼ってください。", "拖来胶带把它固定好。", "拖曳膠帶把牠固定好。"],
+    tapeToBug: ["테이프를 모기 위까지 끌어오세요", "Drag the tape onto the mosquito.", "蚊の上までテープをドラッグしてください。", "把胶带拖到蚊子身上。", "把膠帶拖到蚊子身上。"],
+    browse: ["페이지를 넘겨보거나 방으로 돌아가세요", "Turn the page or return to the room.", "ページをめくるか、部屋に戻ってください。", "可以翻页，也可以返回房间。", "可以翻頁，也可以回到房間。"],
+    mountPrev: ["붙일 다이어리 이전 페이지", "Previous page for mounting", "貼り付け先を前のページへ", "前往上一页粘贴", "前往上一頁黏貼"],
+    mountNext: ["붙일 다이어리 다음 페이지", "Next page for mounting", "貼り付け先を次のページへ", "前往下一页粘贴", "前往下一頁黏貼"],
+    prev: ["이전", "Previous", "前へ", "上一页", "上一頁"],
+    next: ["다음", "Next", "次へ", "下一页", "下一頁"],
+    diary: ["다이어리", "Diary", "日記", "日记", "日記"],
+    closeDiary: ["다이어리 덮기", "Close diary", "日記を閉じる", "合上日记", "闔上日記"],
+    left: ["왼쪽 페이지", "Left page", "左ページ", "左页", "左頁"],
+    right: ["오른쪽 페이지", "Right page", "右ページ", "右页", "右頁"],
+    prevPage: ["이전 페이지", "Previous page", "前のページ", "上一页", "上一頁"],
+    nextPage: ["다음 페이지", "Next page", "次のページ", "下一页", "下一頁"],
+    publication: ["출판물", "Publication", "刊行物", "出版物", "出版品"],
+    closePub: ["출판물을 덮고 방으로 돌아가기", "Close the publication and return to the room", "刊行物を閉じて部屋に戻る", "合上出版物并返回房间", "闔上出版品並回到房間"],
+    pubLeft: ["출판물 왼쪽 페이지", "Left page of publication", "刊行物の左ページ", "出版物左页", "出版品左頁"],
+    pubRight: ["출판물 오른쪽 페이지", "Right page of publication", "刊行物の右ページ", "出版物右页", "出版品右頁"],
+    pubPrev: ["출판물 이전 페이지", "Previous page of publication", "刊行物の前のページ", "出版物上一页", "出版品上一頁"],
+    pubNext: ["출판물 다음 페이지", "Next page of publication", "刊行物の次のページ", "出版物下一页", "出版品下一頁"],
+    fallback: ["이 작품을 보려면 WebGL과 JavaScript가 필요합니다.", "This artwork requires WebGL and JavaScript.", "この作品にはWebGLとJavaScriptが必要です。", "本作品需要 WebGL 和 JavaScript。", "本作品需要 WebGL 和 JavaScript。"],
+    distance: ["생각과 거리두기", "Stepping back from thoughts", "思考から距離を置く", "与想法保持距离", "與想法保持距離"],
+    emotions: ["감정에 이름 붙이기", "Naming emotions", "感情に名前をつける", "给情绪命名", "為情緒命名"],
+    defusion: ["인지적 탈융합", "Cognitive defusion", "認知的脱フュージョン", "认知解离", "認知解離"],
+    sewage: ["오 수", "SEWAGE", "汚水", "污水", "污水"],
+    food: ["금붕어 사료", "Goldfish Food", "金魚の餌", "金鱼饲料", "金魚飼料"],
+    growth: ["성장 촉진 · 면역 강화", "Growth & immune support", "成長促進・免疫力向上", "促进生长 · 增强免疫", "促進成長 · 增強免疫"],
+    colour: ["선명한 발색 · 높은 부상성", "Vivid colour · Floating formula", "鮮やかな色揚げ・水に浮く餌", "鲜艳体色 · 高浮性", "鮮豔體色 · 高浮性"],
+    taped: ["테이프로 붙인 모기", "Mosquito held in place with tape", "テープで貼った蚊", "用胶带固定的蚊子", "用膠帶固定的蚊子"],
+    caught: ["잡은 모기", "Captured mosquito", "捕まえた蚊", "捕获的蚊子", "捕捉到的蚊子"],
+    pubSpecimens: ["모기 표본이 붙은 출판물 {n}쪽", "Publication page {n}, with mounted mosquito specimens", "蚊の標本を貼った刊行物の{n}ページ", "贴有蚊子标本的出版物第{n}页", "貼有蚊子標本的出版品第{n}頁"],
+    current: ["사용 중인 다이어리", "Current diary", "今使っている日記", "正在使用的日记", "使用中的日記"],
+    archive: ["지난 다이어리 {n}권", "Earlier diary {n}", "過去の日記・第{n}巻", "第{n}册旧日记", "第{n}冊舊日記"]
+  };
+  const storageKey = 'room-of-thought.language';
+  const pickers = [];
+  let preference = 'auto', column = -1, dateFormat, timeFormat;
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (languages.includes(saved)) preference = saved;
+  } catch {}
+  function browserLanguage() {
+    for (const tag of [...(navigator.languages || []), navigator.language || '']) {
+      const [base, ...parts] = tag.toLowerCase().split(/[-_]/);
+      if (base === 'zh') {
+        if (parts.includes('hans')) return 'zh-Hans';
+        return parts.some(p => ['hant','tw','hk','mo'].includes(p)) ? 'zh-Hant' : 'zh-Hans';
+      }
+      if (languages.includes(base)) return base;
+    }
+    return 'ko';
+  }
+  function t(key, n) {
+    const value = messages[key][column];
+    return n == null ? value : value.replace('{n}', n);
+  }
+  function setText(el,key) {
+    el.dataset.roomText = key;
+    el.textContent = t(key,el.dataset.roomNumber);
+  }
+  function setLabel(el,key,n) {
+    el.dataset.roomLabel = key;
+    if (n == null) delete el.dataset.roomNumber;
+    else el.dataset.roomNumber = n;
+    el.setAttribute('aria-label',t(key,n));
+  }
+  function setAlt(el,key) {
+    el.dataset.roomAlt = key;
+    el.alt = t(key);
+  }
+  function refresh() {
+    const detected = browserLanguage();
+    const lang = preference === 'auto' ? detected : preference;
+    const next = languages.indexOf(lang);
+    if (next !== column) {
+      column = next;
+      document.documentElement.lang = lang;
+      document.title = t('title');
+      document.querySelector('meta[name="description"]').content = t('description');
+      dateFormat = new Intl.DateTimeFormat(lang, {year:'numeric',month:'long',day:'numeric'});
+      timeFormat = new Intl.DateTimeFormat(lang, {hour:'2-digit',minute:'2-digit',hour12:false});
+      for (const el of document.querySelectorAll('[data-room-text]')) el.textContent = t(el.dataset.roomText, el.dataset.roomNumber);
+      for (const el of document.querySelectorAll('[data-room-label]')) el.setAttribute('aria-label', t(el.dataset.roomLabel, el.dataset.roomNumber));
+      for (const el of document.querySelectorAll('[data-room-alt]')) el.alt = t(el.dataset.roomAlt);
+      document.getElementById('arcadeFace').title = t('arcade');
+      for (const el of document.querySelectorAll('.page-date[datetime],.specimen-time[datetime]')) {
+        const format = el.classList.contains('page-date') ? dateFormat : timeFormat;
+        el.textContent = format.format(new Date(el.dateTime));
+      }
+      window.dispatchEvent(new Event('room-language'));
+    }
+    for (const select of pickers) {
+      select.options[0].text = t('auto') + ' · ' + names[languages.indexOf(detected)];
+      select.value = preference;
+    }
+  }
+  for (const parent of document.querySelectorAll('#entrance,.scene-actions,.overlay')) {
+    const label = document.createElement('label');
+    label.className = 'room-language';
+    const name = document.createElement('span');
+    name.dataset.roomText = 'language';
+    const select = document.createElement('select');
+    select.add(new Option('자동','auto'));
+    languages.forEach((tag,i) => {
+      const option = new Option(names[i],tag); option.lang = tag; select.add(option);
+    });
+    label.append(name,select);
+    parent.prepend(label);
+    pickers.push(select);
+    select.addEventListener('change', () => {
+      preference = select.value;
+      try {
+        if (preference === 'auto') localStorage.removeItem(storageKey);
+        else localStorage.setItem(storageKey,preference);
+      } catch {}
+      refresh();
+    });
+  }
+  window.addEventListener('languagechange',refresh);
+  window.addEventListener('storage',e => {
+    if (e.key !== storageKey && e.key !== null) return;
+    preference = languages.includes(e.newValue) ? e.newValue : 'auto';
+    refresh();
+  });
+  refresh();
+  return {t,setText,setLabel,setAlt,get language(){return languages[column];},
+    date(ms){return dateFormat.format(ms);},time(ms){return timeFormat.format(ms);}};
+})();
+    </script>
     <script type="module">
 /* 사유의 방 — 앱 코드 (three.js는 위 <script>에 전역 THREE로 포함) */
 const {
@@ -4872,7 +5049,7 @@ const PER_PAGE = 8;       // 다이어리 한 장에 붙는 최대 마리 수 (�
 const DIARY_PAGE_COUNT = 180;
 const PUBLICATION_PAGE_COUNT = 180;
 const DIARY_ARCHIVE_COUNT = 12;
-const DIARY_PAGE_TITLES = ['생각과 거리두기', '감정에 이름 붙이기', '인지적 탈융합'];
+const DIARY_PAGE_TITLES = ['distance', 'emotions', 'defusion'];
 const PUBLICATIONS = [
   { tape: 'grid', cover: 0x38474b, ink: '#d9ded8', seed: 31001 },
   { tape: 'dash', cover: 0x824b3f, ink: '#f0dfc7', seed: 32001 },
@@ -5242,7 +5419,7 @@ class SoundKit {
 }
 const sound = new SoundKit();
 function updateSoundButton() {
-  soundButton.textContent = settings.muted ? '소리 켜기' : '소리 끄기';
+  RoomLocale.setText(soundButton, settings.muted ? 'unmute' : 'mute');
   soundButton.setAttribute('aria-pressed', settings.muted ? 'false' : 'true');
 }
 updateSoundButton();
@@ -5442,14 +5619,15 @@ function drawWallText() {
   g.shadowBlur = 18;
   g.fillStyle = 'rgba(239, 224, 198, 0.9)';
   g.font = `400 230px ${serif}`;
-  g.fillText('사유의 방', 1024, 300);
+  g.fillText(RoomLocale.t('title'), 1024, RoomLocale.language === 'en' ? 390 : 300, 1930);
   g.shadowBlur = 10;
   g.fillStyle = 'rgba(224, 204, 175, 0.76)';
   g.font = `400 80px ${serif}`;
-  g.fillText('Room of Thought', 1024, 478);
+  if (RoomLocale.language !== 'en') g.fillText('Room of Thought', 1024, 478);
   wallTexture.needsUpdate = true;
 }
 drawWallText();
+window.addEventListener('room-language',drawWallText);
 const wallText = new Mesh(new PlaneGeometry(5.4, 2.7), new MeshBasicMaterial({ map: wallTexture, transparent: true, depthWrite: false, toneMapped: false }));
 wallText.position.set(0, 2.15, WALL_Z + 0.012);
 scene.add(wallText);
@@ -5543,35 +5721,49 @@ water.rotation.x = -Math.PI / 2; water.position.y = WATER_Y;
 manhole.add(water);
 
 /* 뚜껑 */
+function roomTexture(canvas, paint, hasText = true) {
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const g = canvas.getContext('2d');
+  function redraw() {
+    g.save(); paint(g); g.restore();
+    texture.needsUpdate = true;
+  }
+  redraw();
+  if (hasText) {
+    window.addEventListener('room-language',redraw);
+    texture.addEventListener('dispose', () => window.removeEventListener('room-language',redraw));
+  }
+  return texture;
+}
 function makeCoverTexture() {
   const s = 512;
   const c = document.createElement('canvas'); c.width = c.height = s;
-  const g = c.getContext('2d');
-  g.fillStyle = '#3c3835'; g.fillRect(0, 0, s, s);
-  g.translate(s / 2, s / 2);
-  g.rotate(-Math.PI / 2); // 원기둥 윗면 UV가 90도 돌아가 있어 미리 반대로 돌려 그림
-  g.strokeStyle = 'rgba(14, 12, 10, 0.75)'; g.lineWidth = 7;
-  for (const rr of [230, 196, 162]) { g.beginPath(); g.arc(0, 0, rr, 0, Math.PI * 2); g.stroke(); }
-  g.strokeStyle = 'rgba(96, 90, 84, 0.6)'; g.lineWidth = 3;
-  for (const rr of [213, 179]) { g.beginPath(); g.arc(0, 0, rr, 0, Math.PI * 2); g.stroke(); }
-  g.strokeStyle = 'rgba(14, 12, 10, 0.7)'; g.lineWidth = 6;
-  for (let i = 0; i < 36; i += 1) {
-    const a = (i / 36) * Math.PI * 2;
-    g.beginPath(); g.moveTo(Math.cos(a) * 163, Math.sin(a) * 163); g.lineTo(Math.cos(a) * 230, Math.sin(a) * 230); g.stroke();
-  }
-  g.fillStyle = 'rgba(14, 12, 10, 0.72)';
-  for (let i = -2; i <= 2; i += 1) g.fillRect(-98, i * 24 - 4, 196, 8);
-  g.fillStyle = 'rgba(205, 198, 188, 0.82)';
-  g.font = '700 118px "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText('오 수', 0, -92);
-  g.fillStyle = 'rgba(14, 12, 10, 0.55)';
-  g.beginPath(); g.arc(0, 118, 11, 0, Math.PI * 2); g.fill();
-  g.beginPath(); g.arc(-120, 0, 11, 0, Math.PI * 2); g.fill();
-  g.beginPath(); g.arc(120, 0, 11, 0, Math.PI * 2); g.fill();
-  const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace;
-  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  return t;
+  return roomTexture(c, g => {
+    g.fillStyle = '#3c3835'; g.fillRect(0, 0, s, s);
+    g.translate(s / 2, s / 2);
+    g.rotate(-Math.PI / 2); // 원기둥 윗면 UV가 90도 돌아가 있어 미리 반대로 돌려 그림
+    g.strokeStyle = 'rgba(14, 12, 10, 0.75)'; g.lineWidth = 7;
+    for (const rr of [230, 196, 162]) { g.beginPath(); g.arc(0, 0, rr, 0, Math.PI * 2); g.stroke(); }
+    g.strokeStyle = 'rgba(96, 90, 84, 0.6)'; g.lineWidth = 3;
+    for (const rr of [213, 179]) { g.beginPath(); g.arc(0, 0, rr, 0, Math.PI * 2); g.stroke(); }
+    g.strokeStyle = 'rgba(14, 12, 10, 0.7)'; g.lineWidth = 6;
+    for (let i = 0; i < 36; i += 1) {
+      const a = (i / 36) * Math.PI * 2;
+      g.beginPath(); g.moveTo(Math.cos(a) * 163, Math.sin(a) * 163); g.lineTo(Math.cos(a) * 230, Math.sin(a) * 230); g.stroke();
+    }
+    g.fillStyle = 'rgba(14, 12, 10, 0.72)';
+    for (let i = -2; i <= 2; i += 1) g.fillRect(-98, i * 24 - 4, 196, 8);
+    g.fillStyle = 'rgba(205, 198, 188, 0.82)';
+    g.font = '700 118px "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(RoomLocale.t('sewage'), 0, -92, 256);
+    g.fillStyle = 'rgba(14, 12, 10, 0.55)';
+    g.beginPath(); g.arc(0, 118, 11, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(-120, 0, 11, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(120, 0, 11, 0, Math.PI * 2); g.fill();
+  });
 }
 const cover = new Group();
 const coverDisc = new Mesh(new CylinderGeometry(1.3, 1.3, 0.13, 64), [ironMaterial, new MeshStandardMaterial({ map: makeCoverTexture(), roughness: 0.6, metalness: 0.55 }), ironDark]);
@@ -6486,41 +6678,39 @@ scene.add(diaryStand);
 /* ───────────────────────── INPUT 사료통 ───────────────────────── */
 function makeFishFoodLabelTexture() {
   const c = document.createElement('canvas'); c.width = 512; c.height = 720;
-  const g = c.getContext('2d');
-  g.fillStyle = '#69b9d4'; g.fillRect(0, 0, 512, 720);
-  const sky = g.createLinearGradient(0, 0, 0, 520);
-  sky.addColorStop(0, '#91d3e6'); sky.addColorStop(1, '#e7f4ec');
-  g.fillStyle = sky; g.fillRect(18, 18, 476, 510);
-  g.fillStyle = '#df6335'; g.fillRect(0, 520, 512, 200);
-  g.fillStyle = 'rgba(255,255,255,.92)';
-  g.font = '700 52px "Noto Sans KR", sans-serif'; g.textAlign = 'center';
-  g.fillText('금붕어 사료', 256, 92);
-  const fish = (x, y, s, color, flip = 1) => {
-    g.save(); g.translate(x, y); g.scale(flip * s, s);
-    g.fillStyle = color;
-    g.beginPath(); g.ellipse(0, 0, 82, 48, 0, 0, Math.PI * 2); g.fill();
-    g.beginPath(); g.moveTo(-65, 0); g.lineTo(-128, -58); g.lineTo(-116, 12); g.lineTo(-132, 66); g.closePath(); g.fill();
-    g.fillStyle = 'rgba(255,235,186,.72)';
-    g.beginPath(); g.ellipse(20, 8, 48, 26, -.2, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#191615'; g.beginPath(); g.arc(48, -12, 7, 0, Math.PI * 2); g.fill();
+  return roomTexture(c, g => {
+    g.fillStyle = '#69b9d4'; g.fillRect(0, 0, 512, 720);
+    const sky = g.createLinearGradient(0, 0, 0, 520);
+    sky.addColorStop(0, '#91d3e6'); sky.addColorStop(1, '#e7f4ec');
+    g.fillStyle = sky; g.fillRect(18, 18, 476, 510);
+    g.fillStyle = '#df6335'; g.fillRect(0, 520, 512, 200);
+    g.fillStyle = 'rgba(255,255,255,.92)';
+    g.font = '700 52px "Noto Sans KR", sans-serif'; g.textAlign = 'center';
+    g.fillText(RoomLocale.t('food'), 256, 92, 450);
+    const fish = (x, y, s, color, flip = 1) => {
+      g.save(); g.translate(x, y); g.scale(flip * s, s);
+      g.fillStyle = color;
+      g.beginPath(); g.ellipse(0, 0, 82, 48, 0, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.moveTo(-65, 0); g.lineTo(-128, -58); g.lineTo(-116, 12); g.lineTo(-132, 66); g.closePath(); g.fill();
+      g.fillStyle = 'rgba(255,235,186,.72)';
+      g.beginPath(); g.ellipse(20, 8, 48, 26, -.2, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#191615'; g.beginPath(); g.arc(48, -12, 7, 0, Math.PI * 2); g.fill();
+      g.restore();
+    };
+    fish(266, 286, 1.02, '#e24a22', 1);
+    fish(188, 408, .55, '#d79125', -1);
+    g.fillStyle = 'rgba(255,255,255,.96)';
+    g.font = '700 34px "Noto Sans KR", sans-serif';
+    g.fillText(RoomLocale.t('growth'), 256, 588, 476);
+    g.font = '500 27px "Noto Sans KR", sans-serif';
+    g.fillText(RoomLocale.t('colour'), 256, 640, 476);
+    g.save(); g.translate(258, 166); g.rotate(-.075);
+    g.fillStyle = '#f7f5ed'; g.fillRect(-202, -58, 404, 116);
+    g.strokeStyle = 'rgba(91,82,68,.24)'; g.lineWidth = 4; g.strokeRect(-202, -58, 404, 116);
+    g.fillStyle = '#171717'; g.textBaseline = 'middle'; g.textAlign = 'center';
+    g.font = '700 82px "Comic Sans MS", "Bradley Hand", cursive'; g.fillText('INPUT', 0, 5);
     g.restore();
-  };
-  fish(266, 286, 1.02, '#e24a22', 1);
-  fish(188, 408, .55, '#d79125', -1);
-  g.fillStyle = 'rgba(255,255,255,.96)';
-  g.font = '700 34px "Noto Sans KR", sans-serif';
-  g.fillText('성장 촉진 · 면역 강화', 256, 588);
-  g.font = '500 27px "Noto Sans KR", sans-serif';
-  g.fillText('선명한 발색 · 높은 부상성', 256, 640);
-  g.save(); g.translate(258, 166); g.rotate(-.075);
-  g.fillStyle = '#f7f5ed'; g.fillRect(-202, -58, 404, 116);
-  g.strokeStyle = 'rgba(91,82,68,.24)'; g.lineWidth = 4; g.strokeRect(-202, -58, 404, 116);
-  g.fillStyle = '#171717'; g.textBaseline = 'middle'; g.textAlign = 'center';
-  g.font = '700 82px "Comic Sans MS", "Bradley Hand", cursive'; g.fillText('INPUT', 0, 5);
-  g.restore();
-  const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace;
-  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  return t;
+  });
 }
 
 const feed = {
@@ -6666,43 +6856,42 @@ function updateFeed(dt, now) {
     feed.pouring = false; feed.ready = true; bottlePivot.rotation.z = 0;
     for (const p of feed.floating) p.visible = true;
     waterPulse(new Vector3(0, WATER_Y, 0), .32);
-    showHint('볼펜을 끌어 맨홀 속을 휘저으세요', 4800);
+    showHint('dragPen', 4800);
   }
 }
 
 /* ───────────────────────── 책등이 보이는 책꽂이 ───────────────────────── */
-function makeBookSpineTexture(color, ink, label, number, diary = false) {
+function makeBookSpineTexture(color, ink, number, diary = false) {
   const c = document.createElement('canvas'); c.width = 256; c.height = 1024;
-  const g = c.getContext('2d');
-  g.fillStyle = `#${color.toString(16).padStart(6, '0')}`; g.fillRect(0, 0, c.width, c.height);
-  g.strokeStyle = 'rgba(239,232,211,.2)'; g.lineWidth = 7; g.strokeRect(18, 18, 220, 988);
-  if (diary) {
-    g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.font = '500 37px "Nanum Myeongjo", serif';
-    [...label].forEach((char, i) => g.fillText(char, 128, 160 + i * 58));
-    g.save(); g.translate(128, 563); g.rotate(-.045);
-    g.fillStyle = 'rgba(241,230,198,.78)'; g.fillRect(-105, -52, 210, 104);
-    g.strokeStyle = 'rgba(103,82,56,.28)'; g.lineWidth = 4; g.strokeRect(-105, -52, 210, 104);
-    for (let x = -78; x <= 78; x += 52) {
-      g.fillStyle = '#a25b57'; g.beginPath(); g.arc(x, 0, 10, 0, Math.PI * 2); g.fill();
-      g.fillStyle = '#708361'; g.beginPath(); g.ellipse(x + 15, 9, 13, 6, .45, 0, Math.PI * 2); g.fill();
+  return roomTexture(c, g => {
+    g.fillStyle = `#${color.toString(16).padStart(6, '0')}`; g.fillRect(0, 0, c.width, c.height);
+    g.strokeStyle = 'rgba(239,232,211,.2)'; g.lineWidth = 7; g.strokeRect(18, 18, 220, 988);
+    if (diary) {
+      g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = '500 37px "Nanum Myeongjo", serif';
+      [...RoomLocale.t('diary')].forEach((char, i) => g.fillText(char, 128, 160 + i * 58));
+      g.save(); g.translate(128, 563); g.rotate(-.045);
+      g.fillStyle = 'rgba(241,230,198,.78)'; g.fillRect(-105, -52, 210, 104);
+      g.strokeStyle = 'rgba(103,82,56,.28)'; g.lineWidth = 4; g.strokeRect(-105, -52, 210, 104);
+      for (let x = -78; x <= 78; x += 52) {
+        g.fillStyle = '#a25b57'; g.beginPath(); g.arc(x, 0, 10, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#708361'; g.beginPath(); g.ellipse(x + 15, 9, 13, 6, .45, 0, Math.PI * 2); g.fill();
+      }
+      g.restore();
+      g.fillStyle = ink; g.font = '500 43px Georgia, serif'; g.fillText(number, 128, 824);
+      g.font = '500 24px Arial, sans-serif'; if (RoomLocale.language !== 'en') g.fillText('DIARY', 128, 934);
+    } else {
+      // 제목 없는 기성 출판물: 글자 대신 작은 출판사 표식과 제본선만 남긴다.
+      g.save(); g.globalAlpha = .62; g.fillStyle = ink; g.strokeStyle = ink;
+      g.lineWidth = 3;
+      g.beginPath(); g.moveTo(54, 126); g.lineTo(202, 126); g.stroke();
+      g.beginPath(); g.moveTo(76, 145); g.lineTo(180, 145); g.stroke();
+      g.fillRect(92, 858, 72, 7);
+      g.beginPath(); g.arc(128, 908, 20, 0, Math.PI * 2); g.stroke();
+      g.fillRect(122, 902, 12, 12);
+      g.restore();
     }
-    g.restore();
-    g.fillStyle = ink; g.font = '500 43px Georgia, serif'; g.fillText(number, 128, 824);
-    g.font = '500 24px Arial, sans-serif'; g.fillText('DIARY', 128, 934);
-  } else {
-    // 제목 없는 기성 출판물: 글자 대신 작은 출판사 표식과 제본선만 남긴다.
-    g.save(); g.globalAlpha = .62; g.fillStyle = ink; g.strokeStyle = ink;
-    g.lineWidth = 3;
-    g.beginPath(); g.moveTo(54, 126); g.lineTo(202, 126); g.stroke();
-    g.beginPath(); g.moveTo(76, 145); g.lineTo(180, 145); g.stroke();
-    g.fillRect(92, 858, 72, 7);
-    g.beginPath(); g.arc(128, 908, 20, 0, Math.PI * 2); g.stroke();
-    g.fillRect(122, 902, 12, 12);
-    g.restore();
-  }
-  const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace;
-  t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
+  }, diary);
 }
 const publicationShelf = new Group();
 const shelfWood = new MeshStandardMaterial({ color: 0x4a3629, roughness: 0.74 });
@@ -6729,14 +6918,13 @@ for (const volume of shelfVolumes) {
   const diary = volume.type === 'diary';
   const color = diary ? [0x49372c, 0x3d3028, 0x564036, 0x40342d, 0x4d392f][volume.index] : volume.def.cover;
   const ink = diary ? '#d8cab0' : volume.def.ink;
-  const label = diary ? '다이어리' : '';
   const number = diary ? String(volume.index + 1).padStart(2, '0') : '';
   const book = new Group();
   book.position.set(x, .24 + volume.height / 2, .36); book.userData.restZ = .36;
   book.userData.restY = book.position.y;
   const block = new Mesh(new BoxGeometry(volume.width, volume.height, .66), new MeshStandardMaterial({ color, roughness: .72 }));
   block.castShadow = true; block.receiveShadow = true; book.add(block);
-  const spineArt = new Mesh(new PlaneGeometry(volume.width - .035, volume.height - .08), new MeshStandardMaterial({ map: makeBookSpineTexture(color, ink, label, number, diary), roughness: .78 }));
+  const spineArt = new Mesh(new PlaneGeometry(volume.width - .035, volume.height - .08), new MeshStandardMaterial({ map: makeBookSpineTexture(color, ink, number, diary), roughness: .78 }));
   spineArt.position.z = .334; book.add(spineArt);
   if (!diary) {
     const hit = new Mesh(new BoxGeometry(volume.width + .07, volume.height + .1, .78), hitMaterial);
@@ -6876,8 +7064,8 @@ function shelfDiaryAtPointer(clientX, clientY) {
 }
 
 /* ───────────────────────── 안내 문구 ───────────────────────── */
-function showHint(text, ms = 3600) {
-  hintEl.textContent = text;
+function showHint(key, ms = 3600) {
+  RoomLocale.setText(hintEl,key);
   hintEl.classList.remove('is-hidden');
   clearTimeout(showHint.timeout);
   if (ms) showHint.timeout = setTimeout(() => hintEl.classList.add('is-hidden'), ms);
@@ -7008,7 +7196,7 @@ function stirWater(dt, now) {
       if (spawnMosquito(p.x, p.z, rand(1.15, 1.55), { quiet: true, outbreak: !!p.outbreak })) spawned += 1;
       newestWave = Math.max(newestWave, p.wave ?? 0);
       stir.lastSpawnAt = now;
-      if (!state.shownCatchHint) { state.shownCatchHint = true; showHint('날아오른 모기를 눌러 잡으세요', 5200); }
+      if (!state.shownCatchHint) { state.shownCatchHint = true; showHint('catch', 5200); }
     }
   }
   if (spawned) {
@@ -7058,7 +7246,7 @@ function beginFeedDrag(e) {
   );
   feed.lastClientX = e.clientX; feed.lastClientY = e.clientY; feed.lastMoveAt = performance.now();
   canvas.classList.add('is-dragging');
-  showHint('맨홀 위에서 좌우로 흔드세요', 4200);
+  showHint('shakeAcross', 4200);
   return true;
 }
 function moveFeedDrag(e) {
@@ -7085,7 +7273,7 @@ function moveFeedDrag(e) {
       if (feed.shakeCount >= 3) {
         tmpB.copy(feed.dragTarget); feedGroup.localToWorld(tmpB);
         if (Math.hypot(tmpB.x, tmpB.z) <= 2.35) { bottlePivot.position.copy(feed.dragTarget); feedInput(); }
-        else { feed.shakeCount = 0; showHint('맨홀 위에서 흔드세요', 2600); }
+        else { feed.shakeCount = 0; showHint('shake', 2600); }
       }
     }
     feed.lastDirection.copy(direction);
@@ -7324,8 +7512,6 @@ function dateKeyOf(ms) {
   const d = new Date(ms);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
-function formatDate(ms) { return new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(ms)); }
-function formatTime(ms) { return new Intl.DateTimeFormat('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ms)); }
 function buildPages(list) {
   const pinned = [];
   const byDay = new Map();
@@ -7369,17 +7555,19 @@ function pageIndexForNewEntry(capturedAt) {
   const anyRoom = pages.findIndex((page) => page.entries.length === 0);
   return anyRoom >= 0 ? anyRoom : pages.length - 1;
 }
-function specimenElement(entry) {
+function specimenElement(entry, decorative = false) {
   const el = document.createElement('div');
   el.className = 'saved-specimen';
   el.style.left = `${entry.x * 100}%`; el.style.top = `${entry.y * 100}%`;
   el.style.transform = `translate(-50%, -50%) rotate(${entry.rotation}deg) scale(${entry.scale})`;
-  const img = new Image(); img.src = specimenImage(entry.seed); img.alt = '테이프로 붙인 모기';
+  const img = new Image(); img.src = specimenImage(entry.seed);
+  if (decorative) img.alt = ''; else RoomLocale.setAlt(img,'taped');
   const wet = document.createElement('div'); wet.className = 'wet-mark';
   const tape = document.createElement('div');
   tape.className = 'tape-strip'; tape.style.left = '50%'; tape.style.top = '50%'; tape.style.width = '138%';
   tape.style.transform = `translate(-50%, -50%) rotate(${entry.tapeAngle || 0}deg)`;
-  const time = document.createElement('span'); time.className = 'specimen-time'; time.textContent = formatTime(entry.capturedAt);
+  const time = document.createElement('time'); time.className = 'specimen-time';
+  time.dateTime = new Date(entry.capturedAt).toISOString(); time.textContent = RoomLocale.time(entry.capturedAt);
   el.append(wet, img, tape, time);
   return el;
 }
@@ -7487,10 +7675,9 @@ function diaryArchiveSpecimens(pageIndex, archiveDiaryIndex = 0) {
       scale: .62 + rnd() * .5,
       tapeAngle: (rnd() - .5) * 150,
     };
-    const specimen = specimenElement(entry);
+    const specimen = specimenElement(entry, true);
     specimen.classList.add('archive-specimen');
     specimen.setAttribute('aria-hidden', 'true');
-    const image = specimen.querySelector('img'); if (image) image.alt = '';
     specimen.querySelector('.specimen-time')?.remove();
     specimens.push(specimen);
   }
@@ -7500,11 +7687,11 @@ function renderPage(el, page, pageIndex, archiveDiaryIndex = null) {
   el.replaceChildren();
   const title = document.createElement('p');
   title.className = `page-theme${pageIndex % 2 ? ' is-right' : ''}`;
-  title.textContent = DIARY_PAGE_TITLES[pageIndex % DIARY_PAGE_TITLES.length];
+  RoomLocale.setText(title, DIARY_PAGE_TITLES[pageIndex % DIARY_PAGE_TITLES.length]);
   el.append(title);
   const date = document.createElement(page?.date ? 'time' : 'p');
   date.className = `page-date${pageIndex % 2 ? '' : ' is-right'}`;
-  if (page?.date) { date.dateTime = new Date(page.date).toISOString(); date.textContent = formatDate(page.date); }
+  if (page?.date) { date.dateTime = new Date(page.date).toISOString(); date.textContent = RoomLocale.date(page.date); }
   else date.textContent = `p. ${String(pageIndex + 1).padStart(3, '0')}`;
   el.append(date);
   const actual = page?.entries || [];
@@ -7661,11 +7848,11 @@ function renderMountPage() {
   const pages = buildPages(entries);
   state.mountPageIndex = clamp(state.mountPageIndex, 0, pages.length - 1);
   const page = pages[state.mountPageIndex];
-  mountPageTheme.textContent = DIARY_PAGE_TITLES[state.mountPageIndex % DIARY_PAGE_TITLES.length];
+  RoomLocale.setText(mountPageTheme, DIARY_PAGE_TITLES[state.mountPageIndex % DIARY_PAGE_TITLES.length]);
   mountPageTheme.classList.toggle('is-right', state.mountPageIndex % 2 === 1);
   mountDate.classList.toggle('is-right', state.mountPageIndex % 2 === 0);
   if (page.date) {
-    mountDate.textContent = formatDate(page.date); mountDate.dateTime = new Date(page.date).toISOString();
+    mountDate.textContent = RoomLocale.date(page.date); mountDate.dateTime = new Date(page.date).toISOString();
   } else {
     mountDate.textContent = `p. ${String(state.mountPageIndex + 1).padStart(3, '0')}`; mountDate.removeAttribute('datetime');
   }
@@ -7686,7 +7873,7 @@ function turnMountPage(dir) {
     overlay: mountOverlay, outgoing: mountPage, incoming: mountPage, direction: dir,
     commit: () => {
       state.mountPageIndex = next; renderMountPage();
-      if (state.mode === 'mounting') mountHint.textContent = pages[next].entries.length >= PER_PAGE ? '이 페이지는 가득 찼습니다' : '놓을 곳을 누르세요';
+      if (state.mode === 'mounting') RoomLocale.setText(mountHint, pages[next].entries.length >= PER_PAGE ? 'full' : 'place');
     },
   });
 }
@@ -7697,11 +7884,11 @@ function openMountPage(seed) {
   state.pending = { id: makeId(), seed, capturedAt, x: 0.5, y: 0.48, rotation: rand(-14, 14), scale: rand(0.86, 1.14), placed: false, saved: false };
   state.mountPageIndex = pageIndexForNewEntry(capturedAt);
   clearMountPage();
-  const img = new Image(); img.alt = '잡은 모기'; img.src = specimenImage(seed);
+  const img = new Image(); RoomLocale.setAlt(img,'caught'); img.src = specimenImage(seed);
   pendingEl.append(img);
   pendingEl.style.left = '50%'; pendingEl.style.top = '47%'; pendingEl.style.opacity = '.56';
   renderMountPage();
-  mountHint.textContent = '놓을 곳을 누르세요';
+  RoomLocale.setText(mountHint,'place');
   mountOverlay.classList.add('is-open'); mountOverlay.setAttribute('aria-hidden', 'false');
   sound.book();
   requestAnimationFrame(() => mountPage.focus({ preventScroll: true }));
@@ -7709,14 +7896,14 @@ function openMountPage(seed) {
 function placePending(clientX, clientY) {
   if (state.mode !== 'mounting' || pageTurnState.busy || !state.pending || state.pending.placed) return;
   const page = buildPages(entries)[state.mountPageIndex];
-  if (page.entries.length >= PER_PAGE) { mountHint.textContent = '이 페이지는 가득 찼습니다'; return; }
+  if (page.entries.length >= PER_PAGE) { RoomLocale.setText(mountHint,'full'); return; }
   const r = mountPage.getBoundingClientRect();
   if (clientX < r.left || clientX > r.right || clientY < r.top || clientY > r.bottom) return;
   const x = clamp((clientX - r.left) / r.width, 0.12, 0.88), y = clamp((clientY - r.top) / r.height, 0.15, 0.83);
   state.pending.x = x; state.pending.y = y; state.pending.pageIndex = state.mountPageIndex; state.pending.placed = true;
   pendingEl.style.left = `${x * 100}%`; pendingEl.style.top = `${y * 100}%`; pendingEl.style.opacity = '1';
   pendingEl.style.transform = `translate(-50%, -50%) rotate(${state.pending.rotation}deg) scale(${state.pending.scale})`;
-  mountHint.textContent = '테이프를 끌어와 붙이세요';
+  RoomLocale.setText(mountHint,'dragTape');
   tapeRoll.classList.add('is-visible', 'is-nudging');
   state.mode = 'taping';
   mountPrevButton.disabled = true; mountNextButton.disabled = true;
@@ -7761,7 +7948,7 @@ function applyTape() {
   pendingEl.prepend(wet); pendingEl.append(strip);
   pendingEl.classList.add('is-flattened');
   tapeRoll.classList.remove('is-visible', 'is-nudging');
-  mountHint.textContent = '페이지를 넘겨보거나 방으로 돌아가세요';
+  RoomLocale.setText(mountHint,'browse');
   sound.tape();
   if (navigator.vibrate) navigator.vibrate([14, 22, 18]);
   state.pending.saved = true;
@@ -7784,7 +7971,7 @@ function finishMount() {
   setTimeout(() => { if (!state.pending || state.pending.id === id) clearMountPage(); }, 450);
   moveCameraHome(() => {
     state.mode = 'room'; applyLayout(); updateBuzz();
-    if (!state.shownDiaryHint) { state.shownDiaryHint = true; showHint('다이어리를 누르면 붙여 둔 모기를 다시 볼 수 있습니다', 4600); }
+    if (!state.shownDiaryHint) { state.shownDiaryHint = true; showHint('revisit', 4600); }
   });
 }
 function cancelMounting() {
@@ -7810,7 +7997,7 @@ function dropTape(clientX, clientY) {
   const tx = state.pending.x * r.width, ty = state.pending.y * r.height;
   const px = clientX - r.left, py = clientY - r.top;
   if (Math.hypot(clientX - state.tapeStartX, clientY - state.tapeStartY) < 16) {
-    mountHint.textContent = '테이프를 모기 위까지 끌어오세요';
+    RoomLocale.setText(mountHint,'tapeToBug');
     return;
   }
   const ox = roll.left + roll.width / 2 - r.left, oy = roll.top + roll.height / 2 - r.top;
@@ -7821,7 +8008,7 @@ function dropTape(clientX, clientY) {
   const endpointTolerance = Math.max(120, Math.min(r.width, r.height) * 0.2);
   const draggedTowardSpecimen = rawT > 0.05;
   if (draggedTowardSpecimen && (Math.hypot(px - tx, py - ty) <= endpointTolerance || lineDistance <= 52)) applyTape();
-  else mountHint.textContent = '테이프를 모기 위까지 끌어오세요';
+  else RoomLocale.setText(mountHint,'tapeToBug');
 }
 tapeRoll.addEventListener('pointerdown', (e) => {
   if (state.mode !== 'taping' || state.tapeDragging || !e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
@@ -7932,10 +8119,9 @@ function publicationSpecimenElement(def, index, pageIndex, specimenIndex, spot) 
     scale: .78 + rnd() * .22,
     tapeAngle: (rnd() - .5) * angleRange * 2,
   };
-  const el = specimenElement(entry);
+  const el = specimenElement(entry, true);
   el.classList.add('publication-specimen');
   el.setAttribute('aria-hidden', 'true');
-  const image = el.querySelector('img'); if (image) image.alt = '';
   el.querySelector('.tape-strip')?.classList.add(`publication-tape--${def.tape}`);
   el.querySelector('.specimen-time')?.remove();
   return el;
@@ -7945,7 +8131,7 @@ function renderPublicationPage(el, def, publicationIndex, pageIndex) {
   if (pageIndex < 0 || pageIndex >= PUBLICATION_PAGE_COUNT) return;
   const spots = specimenLayoutSpots('publication', pageIndex, publicationIndex, DIARY_ARCHIVE_COUNT);
   for (let i = 0; i < spots.length; i += 1) el.append(publicationSpecimenElement(def, publicationIndex, pageIndex, i, spots[i]));
-  el.setAttribute('aria-label', `모기 표본이 붙은 출판물 ${pageIndex + 1}쪽`);
+  RoomLocale.setLabel(el,'pubSpecimens',pageIndex + 1);
 }
 function renderPublication(index) {
   const def = PUBLICATIONS[index];
@@ -7967,7 +8153,7 @@ function renderPublication(index) {
     publicationPrevButton.disabled = left <= 0;
     publicationNextButton.disabled = left >= lastSpread;
   }
-  publicationOverlay.setAttribute('aria-label', '출판물');
+  RoomLocale.setLabel(publicationOverlay,'publication');
 }
 function turnPublicationPage(dir) {
   if (state.mode !== 'publication' || pageTurnState.busy) return;
@@ -8015,7 +8201,7 @@ function openDiary() {
   if (state.mode !== 'room' || pen.held || state.pointerId !== null || feed.pouring) return;
   state.mode = 'diary-transition'; setSceneInert(true);
   state.diarySource = 'current';
-  diaryOverlay.setAttribute('aria-label', '사용 중인 다이어리');
+  RoomLocale.setLabel(diaryOverlay,'current');
   state.hasOpenedDiary = true;
   stir.waterLevel = 0; sound.setWater(0); sound.setPopulation(0);
   state.diaryIndex = lastOccupiedDiaryPage();
@@ -8037,7 +8223,7 @@ function showShelfDiary(index) {
   state.shelfDiaryHovered = null;
   canvas.classList.remove('can-catch', 'can-grab-pen', 'can-open-book', 'can-use-object');
   stir.waterLevel = 0; sound.setWater(0); sound.setPopulation(0);
-  diaryOverlay.setAttribute('aria-label', `지난 다이어리 ${index + 1}권`);
+  RoomLocale.setLabel(diaryOverlay,'archive',index + 1);
   renderDiary();
   diaryOverlay.classList.add('is-open'); diaryOverlay.setAttribute('aria-hidden', 'false');
   diaryOverlay.focus({ preventScroll: true });
@@ -8049,7 +8235,7 @@ function closeDiary() {
   if (fromArchive) restoreHeldShelfBook();
   setSceneInert(false); canvas.focus({ preventScroll: true });
   diaryOverlay.classList.remove('is-open'); diaryOverlay.setAttribute('aria-hidden', 'true');
-  diaryOverlay.setAttribute('aria-label', '다이어리');
+  RoomLocale.setLabel(diaryOverlay,'diary');
   sound.book();
   if (fromArchive) {
     state.mode = 'room'; applyLayout(); updateBuzz();
@@ -8068,14 +8254,14 @@ nextButton.addEventListener('click', () => turnPage(1));
 diaryOverlay.addEventListener('pointerdown', (e) => { if (e.target === diaryOverlay) closeDiary(); });
 // 모바일에서 좌우로 쓸어 넘기기
 let swipe = null;
-diaryOverlay.addEventListener('pointerdown', (e) => { if (e.isPrimary) swipe = { x: e.clientX, y: e.clientY, id: e.pointerId }; });
+diaryOverlay.addEventListener('pointerdown', (e) => { if (e.isPrimary && !e.target.closest('.room-language')) swipe = { x: e.clientX, y: e.clientY, id: e.pointerId }; });
 diaryOverlay.addEventListener('pointerup', (e) => {
   if (!swipe || e.pointerId !== swipe.id) return;
   const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y; swipe = null;
   if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) turnPage(dx < 0 ? 1 : -1);
 });
 let publicationSwipe = null;
-publicationOverlay.addEventListener('pointerdown', (e) => { if (e.isPrimary) publicationSwipe = { x: e.clientX, y: e.clientY, id: e.pointerId }; });
+publicationOverlay.addEventListener('pointerdown', (e) => { if (e.isPrimary && !e.target.closest('.room-language')) publicationSwipe = { x: e.clientX, y: e.clientY, id: e.pointerId }; });
 publicationOverlay.addEventListener('pointerup', (e) => {
   if (!publicationSwipe || e.pointerId !== publicationSwipe.id) return;
   const dx = e.clientX - publicationSwipe.x, dy = e.clientY - publicationSwipe.y; publicationSwipe = null;
@@ -8083,6 +8269,7 @@ publicationOverlay.addEventListener('pointerup', (e) => {
 });
 soundButton.addEventListener('click', () => sound.setMuted(!settings.muted));
 window.addEventListener('keydown', (e) => {
+  if (e.target.closest?.('.room-language')) return;
   if (e.key === 'Escape' && state.mode === 'shelf-book-transition') cancelShelfBookOpen();
   else if (e.key === 'Escape' && ['mounting', 'taping', 'mount-finished'].includes(state.mode)) cancelMounting();
   else if (e.key === 'Escape' && state.mode === 'diary') closeDiary();
