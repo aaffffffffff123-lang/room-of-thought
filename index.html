@@ -4725,6 +4725,27 @@ button, [role=button] { -webkit-tap-highlight-color: transparent; font: inherit;
 html:lang(en) .entrance-label small { display: none; }
 html:not([lang="ko"]) .page-theme { max-width: 44%; white-space: normal; letter-spacing: .025em; }
 html:not([lang="ko"]) .page-date { max-width: 40%; font-size: clamp(11px,1.35vw,15px); letter-spacing: .025em; }
+@supports not (inset: 0) {
+  #scene,
+  #entrance,
+  .entrance-door::after,
+  .entrance-door-face,
+  .overlay,
+  .mount-existing,
+  .tape-roll:before,
+  .noscript-fallback, .noscript-static {
+    top: 0; right: 0; bottom: 0; left: 0;
+  }
+  .entrance-door {
+    top: 5px; right: 5px; bottom: 3px; left: 5px;
+  }
+  .scene-actions {
+    top: auto; right: var(--safe-right); bottom: var(--safe-bottom); left: var(--safe-left);
+  }
+  .empty-page-note {
+    top: 50%; right: auto; bottom: auto; left: 50%;
+  }
+}
 </style>
   </head>
   <body>
